@@ -1,0 +1,148 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: #09090b; /* Deep Obsidian Black */
+    color: #f4f4f5;
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.nav-bar {
+    width: 100%;
+    max-width: 850px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #27272a;
+    margin-bottom: 25px;
+}
+
+.nav-brand {
+    font-size: 22px;
+    font-weight: bold;
+    color: #a78bfa; /* Sleek Amethyst Purple */
+}
+
+.nav-links a {
+    color: #a1a1aa;
+    text-decoration: none;
+    margin-left: 15px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #a78bfa; /* Amethyst Accent */
+}
+
+.card {
+    background-color: #18181b; /* Matte dark grey cards */
+    border-radius: 12px;
+    padding: 24px;
+    width: 100%;
+    max-width: 850px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    margin-bottom: 20px;
+    border: 1px solid #27272a;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    width: 100%;
+    max-width: 850px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: 1px solid #3f3f46;
+    background-color: #09090b;
+    color: white;
+    font-size: 15px;
+    margin-top: 8px;
+    margin-bottom: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+input:focus, select:focus {
+    border-color: #a78bfa; /* Glows amethyst on focus */
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    border: none;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.2s;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.btn-primary {
+    background-color: #10b981; /* Emerald Green for Primary Actions */
+    color: white;
+}
+
+.btn-danger {
+    background-color: #ef4444; /* Crimson Red for Emergency Actions */
+    color: white;
+}
+
+.btn-warning {
+    background-color: #f59e0b; /* Amber Gold for Warnings/Secondary */
+    color: white;
+}
+
+.btn-secondary {
+    background-color: #52525b; /* Slate Grey for Back/Cancel states */
+    color: white;
+}
+
+.status-box {
+    background-color: #09090b;
+    border: 1px solid #27272a;
+    padding: 14px;
+    border-radius: 8px;
+    font-family: monospace;
+    font-size: 13px;
+    color: #34d399; /* Radiant green status text */
+    min-height: 70px;
+    margin-top: 15px;
+    word-break: break-all;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+@media (max-width: 650px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}

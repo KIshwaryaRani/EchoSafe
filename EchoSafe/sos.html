@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EchoSafe - Emergency Command Hub</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <div class="nav-bar">
+        <div class="nav-brand">🛡️ EchoSafe Hub</div>
+        <div class="nav-links">
+            <a href="/sos.html" class="active">Emergency Hub</a>
+            <a href="/fake-call.html">Call Simulator</a>
+            <a href="/evidence.html">Vault</a>
+            <a href="/">Lock</a>
+        </div>
+    </div>
+
+    <div class="grid">
+        <!-- Silent Audio Recorder Card -->
+        <div class="card" style="border-top: 4px solid #ef4444; box-shadow: 0 10px 30px rgba(239, 68, 68, 0.1);">
+            <h3 style="color: #fca5a5; margin-bottom: 5px; font-weight: 800;">🚨 Silent Audio Recorder</h3>
+            <p style="color: #94a3b8; font-size: 13px; margin-bottom: 20px;">Silently capture environmental audio in the background.</p>
+            <button class="btn-danger" onclick="startAudioCapture()">Start Audio Capture</button>
+            <button class="btn-secondary" onclick="stopAudioCapture()" style="margin-top: 12px;">Stop & Save to Vault</button>
+            <div class="status-box" id="recorderStatus" style="color: #f87171;">Status: Idle</div>
+        </div>
+
+        <!-- Live GPS Dispatcher Card -->
+        <div class="card" style="border-top: 4px solid #f59e0b; box-shadow: 0 10px 30px rgba(245, 158, 11, 0.08);">
+            <h3 style="color: #fde047; margin-bottom: 5px; font-weight: 800;">📍 Live GPS Dispatcher</h3>
+            <p style="color: #94a3b8; font-size: 13px; margin-bottom: 20px;">Trace high-accuracy real-time mapping coordinates.</p>
+            <button class="btn-warning" onclick="fetchGPSLocation()">Get Coordinates</button>
+            <div class="status-box" id="locationStatus" style="color: #fbbf24;">GPS Status: Offline</div>
+        </div>
+
+        <!-- Quick SOS Dispatch Card -->
+        <div class="card" style="border-top: 4px solid #38bdf8; grid-column: span 2; box-shadow: 0 10px 40px rgba(56, 189, 248, 0.08);">
+            <h3 style="color: #bae6fd; margin-bottom: 8px; font-weight: 800;">📱 Quick SOS Dispatch</h3>
+            <p style="color: #94a3b8; font-size: 13px; margin-bottom: 25px;">Input details below. System triggers bypass browser blocks to route calls & text drafts straight to device apps.</p>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div>
+                    <label>Helper Phone Number</label>
+                    <input type="text" id="trustedContact" value="9876543210">
+                </div>
+                <div>
+                    <label>Dialer Service Destination</label>
+                    <input type="text" id="dialTarget" value="112">
+                </div>
+            </div>
+
+            <div>
+                <label>Current Danger Situation Description</label>
+                <input type="text" id="situationInput" placeholder="Describe context (e.g., Followed, car troubles, feeling unsafe...)">
+            </div>
+
+            <div style="display: flex; gap: 20px; margin-top: 15px;">
+                <button class="btn-danger" onclick="handleEmergencyCall()" style="font-weight: 800;">
+                    📞 Launch Dialer App
+                </button>
+                <button class="btn-primary" onclick="prepareSOS_SMS()" style="font-weight: 800;">
+                    💬 Draft SOS SMS
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'js/app.js' %}"></script>
+    <script src="{% static 'js/audio.js' %}"></script>
+</body>
+</html>

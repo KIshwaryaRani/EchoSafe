@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EchoSafe - Global Weather Pulse</title>
+    <!-- Use Django static tags for CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <div class="nav-bar">
+        <div class="nav-brand">EchoSafe WeatherPulse</div>
+        <span style="color: #a1a1aa; font-size: 14px;">Live Forecast Station</span>
+    </div>
+
+    <div class="card" style="text-align: center; max-width: 550px;">
+        <h2 style="color: #a78bfa; margin-bottom: 10px;">Check City Weather</h2>
+        <p style="color: #a1a1aa; font-size: 13px; margin-bottom: 20px;">Get instant global forecasts and meteorological reports.</p>
+        
+        <input type="text" id="cityInput" placeholder="Enter city name (e.g., Chennai, Madanapalle)...">
+        <button class="btn-primary" onclick="getWeather()">Search Weather</button>
+
+        <!-- Dynamic Output Container -->
+        <div id="weatherDisplay" style="margin-top: 30px; display: none;"></div>
+    </div>
+
+    <!-- Use Django static tags for JavaScript files -->
+    <script src="{% static 'js/app.js' %}"></script>
+    <script src="{% static 'js/weather.js' %}"></script>
+</body>
+</html>

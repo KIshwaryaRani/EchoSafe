@@ -1,0 +1,87 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EchoSafe - Evidence Vault</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        .grid-vault {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            width: 100%;
+            max-width: 850px;
+        }
+        .image-preview-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-top: 15px;
+        }
+        .preview-box {
+            position: relative;
+            width: 100%;
+            padding-top: 100%;
+            background-color: #0f172a;
+            border-radius: 8px;
+            border: 1px dashed #38bdf8;
+            overflow: hidden;
+        }
+        .preview-box img {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover;
+        }
+        @media (max-width: 600px) {
+            .image-preview-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nav-bar">
+        <div class="nav-brand">📁 EchoSafe Vault</div>
+        <div class="nav-links">
+            <a href="/sos.html">Emergency Hub</a>
+            <a href="/fake-call.html">Call Simulator</a>
+            <a href="/evidence.html" class="active">Vault</a>
+            <a href="/">Lock</a>
+        </div>
+    </div>
+
+    <div class="grid-vault">
+        <!-- Visual Evidence Upload -->
+        <div class="card" style="border-top: 4px solid #38bdf8;">
+            <h3 style="color: #38bdf8;">📷 Screenshot Attachment (Max 4)</h3>
+            <p style="color: #94a3b8; font-size: 13px; margin-top: 5px; margin-bottom: 15px;">Store threatening chat records or vital photo evidence.</p>
+            <input type="file" id="imageInput" accept="image/*" multiple onchange="handleImageUpload()">
+            
+            <div class="image-preview-grid" id="imageGrid">
+                <!-- Max 4 images load here -->
+            </div>
+        </div>
+
+        <!-- Audio Evidence Log -->
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3>Recorded Audio Evidence</h3>
+                <button class="btn-danger" onclick="clearVaultData()" style="width: auto; padding: 10px 18px;">Clear All Data</button>
+            </div>
+
+            <div id="vaultContainer">
+                <!-- Audio items render here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'js/app.js' %}"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            renderVaultList();
+            renderSavedImages();
+        });
+    </script>
+</body>
+</html>
