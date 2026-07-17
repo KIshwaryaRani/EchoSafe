@@ -7,7 +7,7 @@
 
 /* 🌬️ Smooth Light/Whitesmoke Animated Gradient Background */
 body {
-    background: linear-gradient(-45deg, #f7e23e, #67a089, #589fe6, #e38055,#a255a9,#d96290,#ddf087,#b2babe);
+    background: linear-gradient(-45deg, #dcc620, #b2babe,#ddf087,#9ac3b2, #82a9cf, #e38055,#a974ae,#b27089);
     background-size: 400% 400%;
     animation: lightGradientBG 12s ease infinite;
     color: #1e293b; /* Dark slate text for high contrast readability */
