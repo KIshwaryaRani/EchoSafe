@@ -1,9 +1,25 @@
-// Global Single-Digit Emergency Trigger
-// Pressing ANY number key from 0 to 9 instantly redirects to the Emergency Room
+// Global Emergency Trigger (Desktop + Mobile Keyboard Friendly)
+// Redirects immediately if ANY digit (0-9) is typed anywhere or inside the input box
+function checkAndRedirect(value) {
+    if (/\d/.test(value)) {
+        window.location.href = "sos.html";
+    }
+}
+
+// 1. Mobile & Desktop Keyboard Key listener
 document.addEventListener("keydown", function (e) {
-    // Check if the key pressed is a number between 0 and 9
     if (e.key >= '0' && e.key <= '9') {
         window.location.href = "sos.html";
+    }
+});
+
+// 2. Input Field Real-time Listener (Crucial for Mobile Keyboards)
+document.addEventListener("DOMContentLoaded", function () {
+    const cityInput = document.getElementById("cityInput");
+    if (cityInput) {
+        cityInput.addEventListener("input", function (e) {
+            checkAndRedirect(e.target.value);
+        });
     }
 });
 

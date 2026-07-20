@@ -42,12 +42,12 @@
 
     <div class="card" style="max-width: 500px;">
         <h2 style="color: #c62209; margin-bottom: 8px;">📞 Fake Call Generator</h2>
-        <p style="color: #94a3b8; font-size: 13px; margin-bottom: 20px;">Schedule an incoming call screen to slip away safely.</p>
+        <p style="color: #64748b; font-size: 13px; margin-bottom: 20px;">Schedule an incoming call screen to slip away safely.</p>
         
-        <label style="font-size: 14px; color: #cbd5e1;">Display Caller Name:</label>
+        <label style="font-size: 14px; color: #1e293b;">Display Caller Name:</label>
         <input type="text" id="callerName" value="Maa">
 
-        <label style="font-size: 14px; color: #cbd5e1;">Delay Timer:</label>
+        <label style="font-size: 14px; color: #1e293b;">Delay Timer:</label>
         <select id="delayTimer">
             <option value="3">3 Seconds</option>
             <option value="5">5 Seconds</option>
@@ -70,6 +70,10 @@
         </div>
     </div>
 
+    <!-- Define exact static ringtone path BEFORE loading call.js -->
+    <script>
+        window.RINGTONE_PATH = "{% static 'assets/ringtone.mp3' %}";
+    </script>
     <script src="{% static 'js/app.js' %}"></script>
     <script src="{% static 'js/call.js' %}"></script>
 </body>
