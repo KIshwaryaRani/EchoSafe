@@ -7,10 +7,10 @@
 
 /* 🌬️ Smooth Light/Whitesmoke Animated Gradient Background */
 body {
-    background: linear-gradient(-45deg, #dcc620, #b2babe,#ddf087,#9ac3b2, #82a9cf, #e38055,#a974ae,#b27089);
+    background: linear-gradient(-45deg, #ecde74, #8c74b8, #abdfa9, #de9779, #d89dde, #ee669a);
     background-size: 400% 400%;
     animation: lightGradientBG 12s ease infinite;
-    color: #1e293b; /* Dark slate text for high contrast readability */
+    color: #0f172a; /* Fixed: Dark slate body text for high contrast */
     min-height: 100vh;
     padding: 20px;
     display: flex;
@@ -37,27 +37,27 @@ body {
     border: 1px solid rgba(226, 232, 240, 0.8);
     border-radius: 14px;
     margin-bottom: 25px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    box-shadow: 0 4px 15px rgba(184, 131, 131, 0.03);
 }
 
 .nav-brand {
     font-size: 22px;
     font-weight: 700;
-    color: #5f0d69; /* Royal Blue Accent */
+    color: #5f0d69; /* Royal Purple Accent */
 }
 
 .nav-links a {
-    color: #64748b;
+    color: #334155 !important; /* Fixed: High-contrast dark slate for nav links */
     text-decoration: none;
     margin-left: 15px;
-    font-weight: 600;
+    font-weight: 700;
     font-size: 14px;
     transition: all 0.3s ease;
 }
 
 .nav-links a:hover,
 .nav-links a.active {
-    color: #25c3eb;
+    color: #2563eb !important; /* Fixed: Bright blue on active/hover */
 }
 
 /* 🃏 Interactive White Glass Card */
@@ -87,24 +87,43 @@ body {
     max-width: 850px;
 }
 
-/* ⌨️ Interactive Input Fields */
+/* ⌨️ Interactive Input Fields & Select Boxes */
 input,
-select {
+select,
+textarea {
     width: 100%;
     padding: 14px 18px;
     border-radius: 10px;
     border: 1.5px solid #cbd5e1;
-    background: #ffffff;
-    color: #0f172a;
+    background: #ffffff !important;
+    color: #0f172a !important; /* Fixed: High-contrast dark text when typing */
     font-size: 15px;
+    font-weight: 600;
     margin-top: 8px;
     margin-bottom: 16px;
     outline: none;
     transition: all 0.3s ease;
 }
 
+/* Fixed: Input & Textarea Placeholders Visibility */
+input::placeholder,
+textarea::placeholder,
+input::-webkit-input-placeholder,
+input::-moz-placeholder {
+    color: #475569 !important; /* Dark Slate Gray for placeholders */
+    font-weight: 600 !important;
+    opacity: 1 !important;
+}
+
+/* Fixed: Dropdown Options Visibility */
+select option {
+    color: #0f172a !important;
+    background-color: #ffffff !important;
+    font-weight: 600;
+}
+
 input:focus, select:focus {
-    border-color: #516f27;
+    border-color: #2563eb;
     box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
 }
 
@@ -180,4 +199,15 @@ button:active {
 @keyframes pulse {
     0%, 100% { opacity: 1; transform: scale(1); }
     50% { opacity: 0.7; transform: scale(0.99); }
+}
+
+/* Force all text inside weather result card to be bright white */
+#weatherDisplay div,
+#weatherDisplay p,
+#weatherDisplay span {
+    color: #ffffff !important;
+}
+
+#weatherDisplay strong {
+    color: #38bdf8 !important; /* Makes labels light cyan */
 }

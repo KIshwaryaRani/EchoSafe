@@ -36,7 +36,7 @@ async function getWeather() {
         const adminRegion = location.admin1 || ""; // State or region name (e.g., Karnataka)
 
         // Step 2: Query Live meteorological weather database via coordinates
-        const weatherUrl = `https://api.api-open-meteo.com/v1/forecast` ? `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&timezone=auto` : `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&timezone=auto`;
+        const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&timezone=auto`;
         const weatherResponse = await fetch(weatherUrl);
         const weatherData = await weatherResponse.json();
 
@@ -47,21 +47,19 @@ async function getWeather() {
 
         const current = weatherData.current;
         const temp = Math.round(current.temperature_2m);
-        const feelsLike = Math.round(current.apparent_temperature);
         const humidity = current.relative_humidity_2m;
         const windSpeed = current.wind_speed_10m;
         const weatherDescription = interpretWeatherCode(current.weather_code);
 
-        // Render clean, dynamic DOM weather metrics
+        // Render clean, dynamic DOM weather metrics without the "Feels like" line
         display.innerHTML = `
-            <div style="font-size: 56px; font-weight: bold; color: #10b981; margin: 10px 0;">${temp}°C</div>
-            <p style="color: #94a3b8; font-size: 14px; margin-bottom: 15px;">Feels like <strong>${feelsLike}°C</strong></p>
+            <div style="font-size: 56px; font-weight: bold; color: #10b981; margin: 10px 0 20px 0;">${temp}°C</div>
             
-            <div style="background-color: #0f172a; border-radius: 8px; padding: 15px; text-align: left; border: 1px solid #334155;">
-                <p style="margin-bottom: 8px;">📍 <strong>Location:</strong> ${cityName}, ${adminRegion ? adminRegion + ', ' : ''}${country}</p>
-                <p style="margin-bottom: 8px;">☁️ <strong>Condition:</strong> ${weatherDescription}</p>
-                <p style="margin-bottom: 8px;">💧 <strong>Humidity:</strong> ${humidity}%</p>
-                <p style="margin-bottom: 0;">💨 <strong>Wind Speed:</strong> ${windSpeed} km/h</p>
+            <div style="background-color: #0f172a; color: #ffffff; border-radius: 12px; padding: 18px; text-align: left; border: 1px solid #1e293b; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+                <p style="margin-bottom: 10px; color: #ffffff !important; font-size: 15px;">📍 <strong style="color: #38bdf8 !important;">Location:</strong> <span style="color: #ffffff !important;">${cityName}, ${adminRegion ? adminRegion + ', ' : ''}${country}</span></p>
+                <p style="margin-bottom: 10px; color: #ffffff !important; font-size: 15px;">☁️ <strong style="color: #38bdf8 !important;">Condition:</strong> <span style="color: #ffffff !important;">${weatherDescription}</span></p>
+                <p style="margin-bottom: 10px; color: #ffffff !important; font-size: 15px;">💧 <strong style="color: #38bdf8 !important;">Humidity:</strong> <span style="color: #ffffff !important;">${humidity}%</span></p>
+                <p style="margin-bottom: 0; color: #ffffff !important; font-size: 15px;">💨 <strong style="color: #38bdf8 !important;">Wind Speed:</strong> <span style="color: #ffffff !important;">${windSpeed} km/h</span></p>
             </div>
         `;
 

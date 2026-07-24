@@ -7,17 +7,74 @@
     <title>EchoSafe - Global Weather Pulse</title>
     <!-- Use Django static tags for CSS -->
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        /* ⌨️ INPUT FIELD & PLACEHOLDER VISIBILITY FIX */
+        input[type="text"]#cityInput {
+            color: #0f172a !important; /* Dark Slate text color when typing */
+            background-color: #ffffff !important; /* Pure white background */
+            font-weight: 700 !important;
+            font-size: 16px !important;
+            border: 2px solid #3b82f6 !important;
+        }
+
+        /* Strong, visible placeholder text */
+        input[type="text"]#cityInput::placeholder {
+            color: #1e293b !important; /* High-contrast dark gray for placeholders */
+            font-weight: 600 !important;
+            opacity: 1 !important;
+        }
+
+        /* Chrome/Opera/Safari */
+        input[type="text"]#cityInput::-webkit-input-placeholder {
+            color: #1e293b !important;
+            font-weight: 600 !important;
+            opacity: 1 !important;
+        }
+
+        /* Firefox 19+ */
+        input[type="text"]#cityInput::-moz-placeholder {
+            color: #1e293b !important;
+            font-weight: 600 !important;
+            opacity: 1 !important;
+        }
+
+        /* 📊 FORCED VISIBILITY STYLES FOR WEATHER CARD */
+        #weatherDisplay div {
+            background-color: #0f172a !important;
+            border-radius: 12px !important;
+            padding: 18px !important;
+            text-align: left !important;
+            border: 1px solid #1e293b !important;
+        }
+
+        /* Forces ALL text inside the weather details box to render in high-contrast white */
+        #weatherDisplay div,
+        #weatherDisplay div p,
+        #weatherDisplay div span {
+            color: #ffffff !important;
+            font-size: 15px !important;
+            font-weight: 600 !important;
+            opacity: 1 !important;
+        }
+
+        /* Forces the labels (Location, Condition, Humidity, Wind Speed) to a bright cyan */
+        #weatherDisplay div strong {
+            color: #38bdf8 !important;
+            opacity: 1 !important;
+        }
+    </style>
 </head>
 <body>
 
     <div class="nav-bar">
-        <div class="nav-brand">EchoSafe WeatherPulse</div>
-        <span style="color: #64748b; font-size: 14px;">Live Forecast Station</span>
+        <div class="nav-brand" style="color: #0f172a !important; font-weight: 800;">EchoSafe WeatherPulse</div>
+        <span style="color: #1e293b !important; font-size: 14px; font-weight: 700;">Live Forecast Station</span>
     </div>
 
     <div class="card" style="text-align: center; max-width: 550px;">
-        <h2 style="color: #2563eb; margin-bottom: 10px;">Check City Weather</h2>
-        <p style="color: #64748b; font-size: 13px; margin-bottom: 20px;">Get instant global forecasts or enter security PIN.</p>
+        <h2 style="color: #9e3ca9 !important; margin-bottom: 10px; font-weight: 800;">Check City Weather</h2>
+        <p style="color: #334155 !important; font-size: 14px; margin-bottom: 20px; font-weight: 600;">Get instant global forecasts or enter security PIN.</p>
         
         <!-- Mobile-friendly real-time input trigger -->
         <input 
@@ -30,7 +87,7 @@
         <button class="btn-primary" onclick="getWeather()">Search Weather</button>
 
         <!-- Clear Emergency Guidance Hint -->
-        <p style="color: #ef4444; font-size: 12px; margin-top: 15px; margin-bottom: 0; font-weight: 500;">
+        <p style="color: #dc2626 !important; font-size: 13px; margin-top: 15px; margin-bottom: 0; font-weight: 700;">
             🚨 <i>In an emergency? Type any digit to instantly open the safe portal.</i>
         </p>
 
